@@ -98,8 +98,20 @@ two result lines.
 
 ## Citation
 
-Cite the archived vector set: Miao, Jiahui. *Test Vectors for the WIMSE S2S Protocol
-HTTP Signature Scheme — v4*. Zenodo, 2026. DOI 10.5281/zenodo.24203971.
+Miao, J. (2026). Test Vectors for the WIMSE S2S Protocol HTTP Signature Scheme — v4 (29 test vectors). Zenodo. https://doi.org/10.5281/zenodo.24203971
+
+```bibtex
+@dataset{miao2026wimse,
+  author    = {Miao, Jiahui},
+  title     = {Test Vectors for the WIMSE S2S Protocol HTTP Signature Scheme — v4},
+  year      = {2026},
+  publisher = {Zenodo},
+  doi       = {10.5281/zenodo.24203971},
+  url       = {https://doi.org/10.5281/zenodo.24203971},
+  note      = {29 test vectors for the WIMSE S2S HTTP Signature scheme}
+}
+```
+
 Machine-readable metadata is in [`CITATION.cff`](CITATION.cff).
 
 The vector data is licensed CC-BY-4.0, the same as the archived set. The code in this repository (tools/) is licensed under the MIT License - see [`LICENSE`](LICENSE).
