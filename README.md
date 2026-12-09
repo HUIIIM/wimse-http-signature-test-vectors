@@ -9,6 +9,24 @@ The set has positive and negative cases, an extraction log and a schema validato
 the machine-readable working form of that same set. The previous version (v3, 28 vectors)
 is DOI [10.5281/zenodo.24184599](https://doi.org/10.5281/zenodo.24184599).
 
+## Taxonomy
+
+The naming layer of this work is *Authorization Failure Modes: A Taxonomy for
+Agent Authorization Systems* (First Edition, 2026-12-01), archived on Zenodo,
+DOI [10.5281/zenodo.24706260](https://doi.org/10.5281/zenodo.24706260). The full
+text is in [`taxonomy/`](taxonomy/). It fixes ten class names:
+
+1. Class 1 — Scope Transgression
+2. Class 2 — Missing Approval Evidence
+3. Class 3 — Validity-Window Failure
+4. Class 4 — Revocation Non-Delivery
+5. Class 5 — Binding Failure
+6. Class 6 — Replay and Repeated Consumption
+7. Class 7 — Profile Confusion
+8. Class 8 — Attribution Absence
+9. Class 9 — Limit-Counting Failure
+10. Class 10 — Approval-Channel Exhaustion
+
 ## What this is
 
 A conformance vector set for implementers of the WIMSE HTTP signature profile:
@@ -50,6 +68,8 @@ README.md
 CITATION.cff
 schema/
   vectors.schema.json      # JSON Schema (2020-12) for vectors.json
+taxonomy/
+  taxonomy-first-edition-2026-12-01.md  # Authorization Failure Modes taxonomy, First Edition (DOI 10.5281/zenodo.24706260)
 tools/
   extract_v4.py            # source.md -> vectors.json + extraction-log.md (deterministic)
   validate.py              # schema + set-level + source-fidelity validator
