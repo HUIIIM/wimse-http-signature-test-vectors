@@ -27,6 +27,29 @@ text is in [`taxonomy/`](taxonomy/). It fixes ten class names:
 9. Class 9 — Limit-Counting Failure
 10. Class 10 — Approval-Channel Exhaustion
 
+## Benchmark
+
+[`benchmark/`](benchmark/) holds the scored public form of this set: the
+*WIMSE HTTP Signature Authorization Verification Benchmark*, version
+1.0-first-cut (2026-12-10). It changes no vector bytes. The normative
+messages and constructions remain in
+`draft-miao-wimse-http-signature-test-vectors-01`; what the benchmark adds is
+the scoring ruling — outcome-scored, stage attribution only where a vector
+isolates one stage, N-09 explicitly confounded with N-09b as the isolated
+boundary case, behaviour vectors reported as conduct rather than wire
+rejections, and taxonomy labels marked direct or adjacent.
+
+To report a run, return every vector ID with the observed outcome and whether
+it conformed, in the shape of
+[`benchmark/run-report.schema.json`](benchmark/run-report.schema.json): name
+the implementation commit, environment, benchmark version and vector source,
+do not omit the behaviour cases, and do not collapse N-09b into one
+evaluation — `T0+300` must accept and `T0+301` must reject. A count without
+per-vector results is not a benchmark run. The full ruling is in
+[`benchmark/README.md`](benchmark/README.md), and
+`python3 benchmark/validate_benchmark.py` checks the package on its own terms
+(pass the posted -01 text as an argument to check all 32 IDs against it).
+
 ## What this is
 
 A conformance vector set for implementers of the WIMSE HTTP signature profile:
@@ -66,6 +89,12 @@ anything other than reproducing these vectors.
 ```
 README.md
 CITATION.cff
+benchmark/
+  README.md                  # scoring ruling and how to report a run
+  benchmark.json             # 29 decision vectors + 3 observations, expected outcomes and labels
+  run-report.schema.json     # the report an independent implementer returns
+  validate_benchmark.py      # mechanical validation, optionally against the posted -01 text
+  validation-2026-12-10.json # validator output when 1.0-first-cut was cut
 schema/
   vectors.schema.json      # JSON Schema (2020-12) for vectors.json
 taxonomy/

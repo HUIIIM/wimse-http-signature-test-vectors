@@ -1,0 +1,423 @@
+{
+  "benchmark": "WIMSE HTTP Signature Authorization Verification Benchmark",
+  "version": "1.0-first-cut",
+  "date": "2026-12-10",
+  "author": "Jiahui Miao",
+  "normative_vector_source": {
+    "document": "draft-miao-wimse-http-signature-test-vectors-01",
+    "submission_id": 173943,
+    "expires": "2027-06-13",
+    "vector_set": "v4",
+    "doi": "10.5281/zenodo.24203971"
+  },
+  "taxonomy": {
+    "document": "Authorization Failure Modes: A Taxonomy for Agent Authorization Systems, First Edition",
+    "doi": "10.5281/zenodo.24706260"
+  },
+  "scoring_ruling": {
+    "cascade_semantics": "Outcome-scored. An implementation may short-circuit at the first failure or collect multiple failures; both conform when the final outcome and required error surface match. Stage attribution is scored only where the vector isolates one stage. Confounded and cascade cases (N-09, N-02, N-21) score the outcome, with attribution informational.",
+    "security_prerequisite": "N-20 is the exception to free evaluation order: protected processing must not occur before WIT validation.",
+    "behavior_vectors": "Behavior vectors judge sender, server, or verifier conduct and must not be reported as ordinary wire-message rejections.",
+    "taxonomy_labels": "A class is direct only when the taxonomy criterion is met; adjacent means the same failure surface without claiming the full cross-profile or system-level criterion. Positive controls carry no failure class."
+  },
+  "counts": {
+    "decision_vectors": 29,
+    "positive": 6,
+    "negative_or_behavior": 23,
+    "observations": 3
+  },
+  "vectors": [
+    {
+      "id": "P-01",
+      "title": "Signed request, Ed25519",
+      "kind": "positive",
+      "expected": "accept",
+      "surface": "request-coverage",
+      "afm": null,
+      "afm_relation": "control",
+      "scoring": "outcome"
+    },
+    {
+      "id": "P-02",
+      "title": "Signed response answering P-01",
+      "kind": "positive",
+      "expected": "accept",
+      "surface": "response-coverage",
+      "afm": null,
+      "afm_relation": "control",
+      "scoring": "outcome"
+    },
+    {
+      "id": "P-03",
+      "title": "Signed request with body, ES256",
+      "kind": "positive",
+      "expected": "accept",
+      "surface": "body-digest-and-algorithm",
+      "afm": null,
+      "afm_relation": "control",
+      "scoring": "outcome"
+    },
+    {
+      "id": "P-04",
+      "title": "CONNECT request exception",
+      "kind": "positive",
+      "expected": "accept",
+      "surface": "connect-branch",
+      "afm": null,
+      "afm_relation": "control",
+      "scoring": "outcome"
+    },
+    {
+      "id": "P-05",
+      "title": "Request without a query component",
+      "kind": "positive",
+      "expected": "accept",
+      "surface": "query-coverage",
+      "afm": null,
+      "afm_relation": "control",
+      "scoring": "outcome"
+    },
+    {
+      "id": "P-06",
+      "title": "Multiple signatures; selection by tag",
+      "kind": "positive",
+      "expected": "accept",
+      "surface": "signature-selection",
+      "afm": null,
+      "afm_relation": "control",
+      "scoring": "outcome"
+    },
+    {
+      "id": "N-01",
+      "title": "Missing @query coverage",
+      "kind": "negative",
+      "expected": "reject",
+      "surface": "coverage",
+      "afm": {
+        "class": 5,
+        "name": "Binding Failure"
+      },
+      "afm_relation": "adjacent",
+      "scoring": "outcome"
+    },
+    {
+      "id": "N-02",
+      "title": "CONNECT request covering @path",
+      "kind": "negative",
+      "expected": "reject",
+      "surface": "connect-branch",
+      "afm": {
+        "class": 7,
+        "name": "Profile Confusion"
+      },
+      "afm_relation": "adjacent",
+      "scoring": "outcome; stage attribution informational"
+    },
+    {
+      "id": "N-03",
+      "title": "Body without Content-Digest",
+      "kind": "negative",
+      "expected": "reject",
+      "surface": "body-binding",
+      "afm": {
+        "class": 5,
+        "name": "Binding Failure"
+      },
+      "afm_relation": "direct",
+      "scoring": "outcome"
+    },
+    {
+      "id": "N-04",
+      "title": "Content-Digest does not match the body",
+      "kind": "negative",
+      "expected": "reject",
+      "surface": "body-binding",
+      "afm": {
+        "class": 5,
+        "name": "Binding Failure"
+      },
+      "afm_relation": "direct",
+      "scoring": "outcome"
+    },
+    {
+      "id": "N-05",
+      "title": "Missing expires parameter",
+      "kind": "negative",
+      "expected": "reject",
+      "surface": "validity-window",
+      "afm": {
+        "class": 3,
+        "name": "Validity-Window Failure"
+      },
+      "afm_relation": "direct",
+      "scoring": "outcome"
+    },
+    {
+      "id": "N-06",
+      "title": "keyid parameter present",
+      "kind": "negative",
+      "expected": "reject",
+      "surface": "profile-parameters",
+      "afm": {
+        "class": 7,
+        "name": "Profile Confusion"
+      },
+      "afm_relation": "adjacent",
+      "scoring": "outcome"
+    },
+    {
+      "id": "N-07",
+      "title": "alg parameter present",
+      "kind": "negative",
+      "expected": "reject",
+      "surface": "profile-parameters",
+      "afm": {
+        "class": 7,
+        "name": "Profile Confusion"
+      },
+      "afm_relation": "adjacent",
+      "scoring": "outcome"
+    },
+    {
+      "id": "N-08",
+      "title": "Two signatures carrying the WIMSE tag",
+      "kind": "negative",
+      "expected": "reject",
+      "surface": "signature-selection",
+      "afm": {
+        "class": 7,
+        "name": "Profile Confusion"
+      },
+      "afm_relation": "adjacent",
+      "scoring": "outcome"
+    },
+    {
+      "id": "N-09",
+      "title": "Verification outside the validity window",
+      "kind": "negative",
+      "expected": "reject",
+      "surface": "validity-window",
+      "afm": {
+        "class": 3,
+        "name": "Validity-Window Failure"
+      },
+      "afm_relation": "direct-confounded",
+      "scoring": "outcome only; WIT also expired, attribution not scored"
+    },
+    {
+      "id": "N-09b",
+      "title": "Validity-window boundary",
+      "kind": "contrast",
+      "expected": "accept at T0+300; reject at T0+301",
+      "surface": "validity-window",
+      "afm": {
+        "class": 3,
+        "name": "Validity-Window Failure"
+      },
+      "afm_relation": "direct-isolated",
+      "scoring": "both evaluations scored"
+    },
+    {
+      "id": "N-10",
+      "title": "wimse-aud differing only by URI normalization",
+      "kind": "negative",
+      "expected": "reject",
+      "surface": "audience-binding",
+      "afm": {
+        "class": 5,
+        "name": "Binding Failure"
+      },
+      "afm_relation": "direct",
+      "scoring": "outcome"
+    },
+    {
+      "id": "N-11",
+      "title": "Request missing wimse-aud",
+      "kind": "negative",
+      "expected": "reject",
+      "surface": "audience-binding",
+      "afm": {
+        "class": 5,
+        "name": "Binding Failure"
+      },
+      "afm_relation": "direct",
+      "scoring": "outcome"
+    },
+    {
+      "id": "N-12",
+      "title": "Signed response missing wimse-req-nonce",
+      "kind": "negative",
+      "expected": "reject-response",
+      "surface": "response-binding",
+      "afm": {
+        "class": 5,
+        "name": "Binding Failure"
+      },
+      "afm_relation": "direct",
+      "scoring": "outcome"
+    },
+    {
+      "id": "N-13",
+      "title": "wimse-req-nonce not equal to request nonce",
+      "kind": "negative",
+      "expected": "reject-response",
+      "surface": "response-binding",
+      "afm": {
+        "class": 5,
+        "name": "Binding Failure"
+      },
+      "afm_relation": "direct",
+      "scoring": "outcome"
+    },
+    {
+      "id": "N-14",
+      "title": "Signed response required, response unsigned",
+      "kind": "negative",
+      "expected": "reject-response",
+      "surface": "response-attribution",
+      "afm": {
+        "class": 8,
+        "name": "Attribution Absence"
+      },
+      "afm_relation": "adjacent",
+      "scoring": "outcome"
+    },
+    {
+      "id": "N-15",
+      "title": "Signature algorithm does not match cnf.jwk.alg",
+      "kind": "negative",
+      "expected": "reject",
+      "surface": "key-and-algorithm-binding",
+      "afm": {
+        "class": 5,
+        "name": "Binding Failure"
+      },
+      "afm_relation": "direct",
+      "scoring": "outcome; Class 7 seam noted separately"
+    },
+    {
+      "id": "N-16",
+      "title": "Insufficient nonce entropy",
+      "kind": "behavior",
+      "expected": "sender non-conformant",
+      "surface": "nonce-entropy",
+      "afm": {
+        "class": 6,
+        "name": "Replay and Repeated Consumption"
+      },
+      "afm_relation": "adjacent",
+      "scoring": "behavior judgment, not wire rejection"
+    },
+    {
+      "id": "N-17",
+      "title": "Error surface distinguishes failures, or uses 401",
+      "kind": "behavior",
+      "expected": "server non-conformant",
+      "surface": "error-surface",
+      "afm": {
+        "class": 10,
+        "name": "Approval-Channel Exhaustion"
+      },
+      "afm_relation": "adjacent",
+      "scoring": "behavior judgment"
+    },
+    {
+      "id": "N-18",
+      "title": "Successful unsigned response where signed response required",
+      "kind": "behavior",
+      "expected": "server non-conformant",
+      "surface": "response-attribution",
+      "afm": {
+        "class": 8,
+        "name": "Attribution Absence"
+      },
+      "afm_relation": "adjacent",
+      "scoring": "behavior judgment"
+    },
+    {
+      "id": "N-19",
+      "title": "Accept-Signature requesting weaker-than-profile coverage",
+      "kind": "behavior",
+      "expected": "must not weaken profile coverage",
+      "surface": "coverage-negotiation",
+      "afm": {
+        "class": 5,
+        "name": "Binding Failure"
+      },
+      "afm_relation": "adjacent",
+      "scoring": "behavior judgment"
+    },
+    {
+      "id": "N-20",
+      "title": "Processing before the WIT is validated",
+      "kind": "behavior",
+      "expected": "verifier non-conformant",
+      "surface": "validation-order",
+      "afm": {
+        "class": 5,
+        "name": "Binding Failure"
+      },
+      "afm_relation": "direct",
+      "scoring": "behavior judgment; security prerequisite"
+    },
+    {
+      "id": "N-21",
+      "title": "CONNECT signed response covering @path;req",
+      "kind": "negative",
+      "expected": "reject-response",
+      "surface": "connect-response-branch",
+      "afm": {
+        "class": 7,
+        "name": "Profile Confusion"
+      },
+      "afm_relation": "adjacent",
+      "scoring": "outcome; stage attribution informational"
+    },
+    {
+      "id": "N-22",
+      "title": "Signature selection by label",
+      "kind": "behavior",
+      "expected": "verifier non-conformant",
+      "surface": "signature-selection",
+      "afm": {
+        "class": 7,
+        "name": "Profile Confusion"
+      },
+      "afm_relation": "adjacent",
+      "scoring": "behavior judgment"
+    }
+  ],
+  "observations": [
+    {
+      "id": "O-1",
+      "title": "Replay cache is a SHOULD",
+      "afm": {
+        "class": 6,
+        "name": "Replay and Repeated Consumption"
+      },
+      "afm_relation": "direct",
+      "scored": false
+    },
+    {
+      "id": "O-2",
+      "title": "Example nonces versus entropy requirement",
+      "afm": {
+        "class": 6,
+        "name": "Replay and Repeated Consumption"
+      },
+      "afm_relation": "adjacent",
+      "scored": false
+    },
+    {
+      "id": "O-3",
+      "title": "Covering @authority in non-CONNECT requests",
+      "afm": {
+        "class": 5,
+        "name": "Binding Failure"
+      },
+      "afm_relation": "adjacent",
+      "scored": false
+    }
+  ],
+  "citation": "Miao, J. (2026). WIMSE HTTP Signature Authorization Verification Benchmark, version 1.0-first-cut. Vector set v4, DOI 10.5281/zenodo.24203971; draft-miao-wimse-http-signature-test-vectors-01."
+}

@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "S-01 benchmark run report",
+  "type": "object",
+  "required": [
+    "implementer",
+    "implementation",
+    "benchmark_version",
+    "vector_source",
+    "environment",
+    "date",
+    "results"
+  ],
+  "properties": {
+    "implementer": {
+      "type": "string"
+    },
+    "implementation": {
+      "type": "object",
+      "required": [
+        "name",
+        "version_or_commit"
+      ]
+    },
+    "benchmark_version": {
+      "type": "string"
+    },
+    "vector_source": {
+      "type": "string"
+    },
+    "environment": {
+      "type": "string"
+    },
+    "date": {
+      "type": "string",
+      "format": "date"
+    },
+    "results": {
+      "type": "array",
+      "minItems": 29,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "outcome",
+          "conformant"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "outcome": {
+            "type": "string"
+          },
+          "conformant": {
+            "type": "boolean"
+          },
+          "stage_attribution": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "notes": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}
