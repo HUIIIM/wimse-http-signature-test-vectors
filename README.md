@@ -4,10 +4,14 @@ HTTP Message Signatures (RFC 9421) test vectors for the WIMSE workload-to-worklo
 signature profile, [draft-ietf-wimse-http-signature-08](https://datatracker.ietf.org/doc/draft-ietf-wimse-http-signature/).
 The set has positive and negative cases, an extraction log and a schema validator.
 
-**Archival copy:** vector set v4 is archived on Zenodo, DOI
-[10.5281/zenodo.24203971](https://doi.org/10.5281/zenodo.24203971). This repository is
-the machine-readable working form of that same set. The previous version (v3, 28 vectors)
-is DOI [10.5281/zenodo.24184599](https://doi.org/10.5281/zenodo.24184599).
+**Archival copy:** the current Zenodo record is v5, DOI
+[10.5281/zenodo.25073165](https://doi.org/10.5281/zenodo.25073165) — the v4 vector
+set reproduced byte-for-byte, plus two documentation layers (textualised judgment
+semantics for every entry, and an attack taxonomy of the 23 negatives). This repository
+is the machine-readable working form of that same set. The v4 record itself (the version
+carried by `draft-miao-wimse-http-signature-test-vectors-01`) is DOI
+[10.5281/zenodo.24203971](https://doi.org/10.5281/zenodo.24203971); v3 (28 vectors) is
+DOI [10.5281/zenodo.24184599](https://doi.org/10.5281/zenodo.24184599).
 
 ## Taxonomy
 
@@ -147,19 +151,28 @@ two result lines.
 
 ## Citation
 
-Miao, J. (2026). Test Vectors for the WIMSE S2S Protocol HTTP Signature Scheme — v4 (29 test vectors). Zenodo. https://doi.org/10.5281/zenodo.24203971
+Cite the current record (v5):
+
+Miao, J. (2026). Test Vectors for the WIMSE S2S Protocol HTTP Signature Scheme — v5 (v4 set with textualised judgment semantics and attack taxonomy). Zenodo. https://doi.org/10.5281/zenodo.25073165
 
 ```bibtex
 @dataset{miao2026wimse,
   author    = {Miao, Jiahui},
-  title     = {Test Vectors for the WIMSE S2S Protocol HTTP Signature Scheme — v4},
+  title     = {Test Vectors for the WIMSE S2S Protocol HTTP Signature Scheme — v5 (v4 set with textualised judgment semantics and attack taxonomy)},
   year      = {2026},
   publisher = {Zenodo},
-  doi       = {10.5281/zenodo.24203971},
-  url       = {https://doi.org/10.5281/zenodo.24203971},
-  note      = {29 test vectors for the WIMSE S2S HTTP Signature scheme}
+  doi       = {10.5281/zenodo.25073165},
+  url       = {https://doi.org/10.5281/zenodo.25073165},
+  note      = {29 test vectors for the WIMSE S2S HTTP Signature scheme (set v4, unchanged), with textualised judgment semantics and attack taxonomy}
 }
 ```
+
+The vector set inside v5 is set v4, unchanged. For the set exactly as carried by
+`draft-miao-wimse-http-signature-test-vectors-01`, or for citations made before
+2026-12-10, the v4 record is DOI
+[10.5281/zenodo.24203971](https://doi.org/10.5281/zenodo.24203971) (29 vectors);
+v3 is DOI [10.5281/zenodo.24184599](https://doi.org/10.5281/zenodo.24184599)
+(28 vectors). Do not cross-cite version DOIs and vector counts.
 
 Machine-readable metadata is in [`CITATION.cff`](CITATION.cff).
 
