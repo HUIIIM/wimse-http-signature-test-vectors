@@ -14,11 +14,14 @@ version: "v4"
 date-released: "2026-11-13"
 license: CC-BY-4.0
 repository-code: "https://github.com/HUIIIM/wimse-http-signature-test-vectors"
-doi: 10.5281/zenodo.25073165
+doi: 10.5281/zenodo.25077701
 identifiers:
   - type: doi
+    value: 10.5281/zenodo.25077701
+    description: "Current archival record v6 (errata over v5: placeholder semantics and N-04 single failure; set v4 unchanged) (Zenodo)"
+  - type: doi
     value: 10.5281/zenodo.25073165
-    description: "Current archival record v5: set v4 unchanged, plus textualised judgment semantics and attack taxonomy (Zenodo)"
+    description: "Pre-errata record v5: set v4 plus textualised judgment semantics and attack taxonomy (Zenodo)"
   - type: doi
     value: 10.5281/zenodo.24203971
     description: "Archival copy of vector set v4 as carried by draft-miao-wimse-http-signature-test-vectors-01 (Zenodo)"
@@ -29,13 +32,13 @@ keywords:
   - test vectors
 preferred-citation:
   type: dataset
-  title: "Test Vectors for the WIMSE S2S Protocol HTTP Signature Scheme — v5 (v4 set with textualised judgment semantics and attack taxonomy)"
+  title: "Test Vectors for the WIMSE S2S Protocol HTTP Signature Scheme — v6 (errata over v5: placeholder semantics and N-04 single failure)"
   authors:
     - family-names: Miao
       given-names: Jiahui
-  version: "v5"
+  version: "v6"
   date-released: "2026-12-10"
-  doi: 10.5281/zenodo.25073165
+  doi: 10.5281/zenodo.25077701
   publisher:
     name: Zenodo
   license: CC-BY-4.0
