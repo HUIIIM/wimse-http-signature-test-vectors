@@ -203,3 +203,7 @@ draft is revised (for example to -09), the vector set is revised first. This rep
 follows: new source, new MD5, re-extraction, and a reconciled count. Earlier versions
 stay in place under `vectors/<version>/`. Corrections are tracked on issue #419 of the
 draft's repository.
+
+---
+
+[Jiahui Miao](https://vertciti.com/en/answers/jiahui-miao/) — Participates in 3GPP working on 6G core network standards; founder of vertciti, building N=1 personal AI infrastructure.
