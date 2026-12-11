@@ -1,14 +1,19 @@
 {
   "benchmark": "WIMSE HTTP Signature Authorization Verification Benchmark",
-  "version": "1.0-first-cut",
-  "date": "2026-12-10",
+  "version": "1.1",
+  "date": "2026-12-11",
   "author": "Jiahui Miao",
   "normative_vector_source": {
-    "document": "draft-miao-wimse-http-signature-test-vectors-01",
-    "submission_id": 173943,
+    "document": "draft-miao-wimse-http-signature-test-vectors-02",
+    "submission_id": 174012,
     "expires": "2027-06-13",
-    "vector_set": "v4",
-    "doi": "10.5281/zenodo.24203971"
+    "vector_set": "v6 (errata layer over v5; vector constructions, key material, Signature values, and expected outcomes unchanged)",
+    "doi": "10.5281/zenodo.25077701",
+    "zenodo_file_md5": "c2c2db1b526adeb8fd8f861f24488bcb",
+    "historical_v4_doi": "10.5281/zenodo.24203971",
+    "superseded_v5_doi": "10.5281/zenodo.25073165",
+    "errata_note": "-02 is errata only: the Section 2 Workload Identity Token placeholder is presentational only and was never part of the signed material; in N-04 the HTTP message signature remains cryptographically valid and the digest comparison is the sole failing check; observation O-4 records the unsettled expires boundary. No vector construction, key material, Signature value, or expected outcome changed.",
+    "run_report_note": "The run-report schema is part of this benchmark package; it is not claimed to be included in the Zenodo v6 deposit."
   },
   "taxonomy": {
     "document": "Authorization Failure Modes: A Taxonomy for Agent Authorization Systems, First Edition",
@@ -24,7 +29,7 @@
     "decision_vectors": 29,
     "positive": 6,
     "negative_or_behavior": 23,
-    "observations": 3
+    "observations": 4
   },
   "vectors": [
     {
@@ -417,7 +422,18 @@
       },
       "afm_relation": "adjacent",
       "scored": false
+    },
+    {
+      "id": "O-4",
+      "title": "Whether the expires instant is inside the validity window",
+      "afm": {
+        "class": 3,
+        "name": "Validity-Window Failure"
+      },
+      "afm_relation": "adjacent",
+      "scored": false,
+      "note": "draft-ietf-wimse-http-signature-09 requires recipients to reject signatures outside their validity time window, but does not explicitly state whether the expires instant itself is inside that window. N-09b retains this set's reading, the closed interval [created, expires]: ACCEPT at T0+300, where verification time equals expires, and REJECT at T0+301. That expectation has not been changed silently. A contrary implementation reading exists (cred-ninja/sdk pull request #136 rejects when now == expires; its reported 28 cases are the earlier issue #419 set and do not include N-09b). Until the working group states whether expires is inclusive or exclusive, implementations should report which reading they use rather than treating either boundary result as unambiguously settled by -09. Benchmark consequence: N-09b is still scored against the closed-interval expectation stated here, and a run using the exclusive reading must say so in its report notes instead of silently redefining the vector."
     }
   ],
-  "citation": "Miao, J. (2026). WIMSE HTTP Signature Authorization Verification Benchmark, version 1.0-first-cut. Vector set v4, DOI 10.5281/zenodo.24203971; draft-miao-wimse-http-signature-test-vectors-01."
+  "citation": "Miao, J. (2026). WIMSE HTTP Signature Authorization Verification Benchmark, version 1.1. Vector set v6, DOI 10.5281/zenodo.25077701; draft-miao-wimse-http-signature-test-vectors-02."
 }

@@ -38,13 +38,20 @@ text is in [`taxonomy/`](taxonomy/). It fixes ten class names:
 
 [`benchmark/`](benchmark/) holds the scored public form of this set: the
 *WIMSE HTTP Signature Authorization Verification Benchmark*, version
-1.0-first-cut (2026-12-10). It changes no vector bytes. The normative
+1.1 (2026-12-11). It changes no vector bytes. The normative
 messages and constructions remain in
-`draft-miao-wimse-http-signature-test-vectors-01`; what the benchmark adds is
+`draft-miao-wimse-http-signature-test-vectors-02` (errata only over -01;
+archived dataset v6, DOI 10.5281/zenodo.25077701); what the benchmark adds is
 the scoring ruling — outcome-scored, stage attribution only where a vector
 isolates one stage, N-09 explicitly confounded with N-09b as the isolated
 boundary case, behaviour vectors reported as conduct rather than wire
-rejections, and taxonomy labels marked direct or adjacent.
+rejections, and taxonomy labels marked direct or adjacent. Version 1.1 also
+carries observation O-4: the base specification does not explicitly state
+whether the `expires` instant is inside the validity window, so N-09b keeps
+this set's closed-interval reading with the uncertainty on the record, and a
+run using the exclusive reading should say so rather than redefine the vector.
+`benchmark/score_run.py` scores a returned run report; omitted, duplicated or
+extra vectors make the run invalid.
 
 To report a run, return every vector ID with the observed outcome and whether
 it conformed, in the shape of
@@ -55,7 +62,7 @@ evaluation — `T0+300` must accept and `T0+301` must reject. A count without
 per-vector results is not a benchmark run. The full ruling is in
 [`benchmark/README.md`](benchmark/README.md), and
 `python3 benchmark/validate_benchmark.py` checks the package on its own terms
-(pass the posted -01 text as an argument to check all 32 IDs against it).
+(pass the posted -02 text as an argument to check all 33 IDs against it).
 
 ## What this is
 
@@ -67,7 +74,9 @@ A conformance vector set for implementers of the WIMSE HTTP signature profile:
     and any cascades.
   - 6 behaviour-level negatives (`N-16`…`N-20`, `N-22`). These are probes of sender,
     server or verifier behaviour, not single-message checks.
-- **3 observation items** (`O-1`…`O-3`). They are recorded but never judged.
+- **3 observation items** (`O-1`…`O-3`) in the archived set, plus **O-4**
+  (whether the `expires` instant is inside the validity window) recorded in
+  revision -02. They are recorded but never judged.
 - Fixed clock: `T0 = 1795000000`. The default verification time is `T0+60`, and
   `expires` is always `created+300`. `N-09b` is a two-evaluation contrast vector
   (`T0+300` accept / `T0+301` reject) that pins the closed upper bound of the validity
@@ -98,10 +107,14 @@ README.md
 CITATION.cff
 benchmark/
   README.md                  # scoring ruling and how to report a run
-  benchmark.json             # 29 decision vectors + 3 observations, expected outcomes and labels
+  benchmark.json             # 29 decision vectors + 4 observations, expected outcomes and labels
   run-report.schema.json     # the report an independent implementer returns
-  validate_benchmark.py      # mechanical validation, optionally against the posted -01 text
-  validation-2026-12-10.json # validator output when 1.0-first-cut was cut
+  validate_benchmark.py      # mechanical validation, optionally against the posted -02 text
+  score_run.py               # scores a run report; no credit for a partial report
+  validation-2026-12-11.json # validator output for 1.1, 33 IDs against the posted -02
+  run-log-2026-12-11.md      # what was run, what is synthetic, and the honest limits
+  scorer-selftest-input.json # synthetic scorer self-test, not an implementation
+  scorer-selftest-2026-12-11.json
 schema/
   vectors.schema.json      # JSON Schema (2020-12) for vectors.json
 taxonomy/

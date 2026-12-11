@@ -2,12 +2,13 @@
 """Mechanical validation of the benchmark package.
 
 With no arguments this checks the benchmark on its own terms: the counts,
-the failure labels, the N-09 and N-09b rulings, and the run-report floor.
-Pass a copy of draft-miao-wimse-http-signature-test-vectors-01 to check
+the failure labels, the N-09 and N-09b rulings, the unscored O-4 expires-
+boundary observation, the v6 DOI, and the run-report floor.
+Pass a copy of draft-miao-wimse-http-signature-test-vectors-02 to check
 that every decision vector and observation ID also appears in the posted
 text:
 
-    python3 validate_benchmark.py [path/to/draft-...-01.txt]
+    python3 validate_benchmark.py [path/to/draft-...-02.txt]
 """
 
 import argparse
@@ -21,13 +22,13 @@ root = pathlib.Path(__file__).resolve().parent
 
 def main():
     parser = argparse.ArgumentParser(
-        description="Validate benchmark.json, optionally against the posted -01 text."
+        description="Validate benchmark.json, optionally against the posted -02 text."
     )
     parser.add_argument(
         "draft",
         nargs="?",
         type=pathlib.Path,
-        help="optional path to draft-miao-wimse-http-signature-test-vectors-01",
+        help="optional path to draft-miao-wimse-http-signature-test-vectors-02",
     )
     args = parser.parse_args()
 
@@ -40,7 +41,7 @@ def main():
         errors.append(f"vector count/unique {len(ids)}/{len(set(ids))}")
     if sum(v["kind"] == "positive" for v in benchmark["vectors"]) != 6:
         errors.append("positive count")
-    if len(benchmark["observations"]) != 3:
+    if len(benchmark["observations"]) != 4:
         errors.append("observation count")
 
     ids_checked = 0
@@ -53,7 +54,7 @@ def main():
             if not re.search(rf"(?<![A-Z0-9-]){re.escape(i)}(?![0-9b])", text)
         ]
         if missing:
-            errors.append(f"IDs absent from -01: {missing}")
+            errors.append(f"IDs absent from -02: {missing}")
         ids_checked = len(all_ids)
 
     for vector in benchmark["vectors"]:
@@ -68,6 +69,11 @@ def main():
         errors.append("N-09 confound ruling")
     if "T0+300" not in n09b["expected"] or "T0+301" not in n09b["expected"]:
         errors.append("N-09b contrast")
+    o4 = [o for o in benchmark["observations"] if o["id"] == "O-4"]
+    if len(o4) != 1 or o4[0]["scored"] is not False:
+        errors.append("O-4 observation")
+    if benchmark["normative_vector_source"]["doi"] != "10.5281/zenodo.25077701":
+        errors.append("v6 DOI")
     if schema["properties"]["results"]["minItems"] != 29:
         errors.append("run report minItems")
 
@@ -78,8 +84,8 @@ def main():
                 "decision_vectors": len(ids),
                 "positive": 6,
                 "negative_or_behavior": 23,
-                "observations": 3,
-                "ids_checked_against_posted_01": ids_checked,
+                "observations": len(benchmark["observations"]),
+                "ids_checked_against_posted_02": ids_checked,
                 "errors": errors,
             },
             indent=2,

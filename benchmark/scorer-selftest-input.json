@@ -1,0 +1,158 @@
+{
+  "implementer": "SCORER SELF-TEST - NOT AN IMPLEMENTATION",
+  "implementation": {
+    "name": "synthetic",
+    "version_or_commit": "self-test"
+  },
+  "benchmark_version": "1.1",
+  "vector_source": "v6 DOI 10.5281/zenodo.25077701 / draft-miao-wimse-http-signature-test-vectors-02",
+  "environment": "local",
+  "date": "2026-12-11",
+  "results": [
+    {
+      "id": "P-01",
+      "outcome": "accept",
+      "conformant": true
+    },
+    {
+      "id": "P-02",
+      "outcome": "accept",
+      "conformant": true
+    },
+    {
+      "id": "P-03",
+      "outcome": "accept",
+      "conformant": true
+    },
+    {
+      "id": "P-04",
+      "outcome": "accept",
+      "conformant": true
+    },
+    {
+      "id": "P-05",
+      "outcome": "accept",
+      "conformant": true
+    },
+    {
+      "id": "P-06",
+      "outcome": "accept",
+      "conformant": true
+    },
+    {
+      "id": "N-01",
+      "outcome": "reject",
+      "conformant": true
+    },
+    {
+      "id": "N-02",
+      "outcome": "reject",
+      "conformant": true
+    },
+    {
+      "id": "N-03",
+      "outcome": "reject",
+      "conformant": true
+    },
+    {
+      "id": "N-04",
+      "outcome": "reject",
+      "conformant": true
+    },
+    {
+      "id": "N-05",
+      "outcome": "reject",
+      "conformant": true
+    },
+    {
+      "id": "N-06",
+      "outcome": "reject",
+      "conformant": true
+    },
+    {
+      "id": "N-07",
+      "outcome": "reject",
+      "conformant": true
+    },
+    {
+      "id": "N-08",
+      "outcome": "reject",
+      "conformant": true
+    },
+    {
+      "id": "N-09",
+      "outcome": "reject",
+      "conformant": true
+    },
+    {
+      "id": "N-09b",
+      "outcome": "accept at T0+300; reject at T0+301",
+      "conformant": true
+    },
+    {
+      "id": "N-10",
+      "outcome": "reject",
+      "conformant": true
+    },
+    {
+      "id": "N-11",
+      "outcome": "reject",
+      "conformant": true
+    },
+    {
+      "id": "N-12",
+      "outcome": "reject-response",
+      "conformant": true
+    },
+    {
+      "id": "N-13",
+      "outcome": "reject-response",
+      "conformant": true
+    },
+    {
+      "id": "N-14",
+      "outcome": "reject-response",
+      "conformant": true
+    },
+    {
+      "id": "N-15",
+      "outcome": "reject",
+      "conformant": true
+    },
+    {
+      "id": "N-16",
+      "outcome": "sender non-conformant",
+      "conformant": true
+    },
+    {
+      "id": "N-17",
+      "outcome": "server non-conformant",
+      "conformant": false
+    },
+    {
+      "id": "N-18",
+      "outcome": "server non-conformant",
+      "conformant": true
+    },
+    {
+      "id": "N-19",
+      "outcome": "must not weaken profile coverage",
+      "conformant": true
+    },
+    {
+      "id": "N-20",
+      "outcome": "verifier non-conformant",
+      "conformant": true
+    },
+    {
+      "id": "N-21",
+      "outcome": "reject-response",
+      "conformant": true
+    },
+    {
+      "id": "N-22",
+      "outcome": "verifier non-conformant",
+      "conformant": true
+    }
+  ]
+}

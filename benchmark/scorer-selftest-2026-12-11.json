@@ -1,0 +1,123 @@
+{
+  "benchmark_version": "1.1",
+  "implementation": {
+    "name": "synthetic",
+    "version_or_commit": "self-test"
+  },
+  "score": "28/29",
+  "passed": [
+    "P-01",
+    "P-02",
+    "P-03",
+    "P-04",
+    "P-05",
+    "P-06",
+    "N-01",
+    "N-02",
+    "N-03",
+    "N-04",
+    "N-05",
+    "N-06",
+    "N-07",
+    "N-08",
+    "N-09",
+    "N-09b",
+    "N-10",
+    "N-11",
+    "N-12",
+    "N-13",
+    "N-14",
+    "N-15",
+    "N-16",
+    "N-18",
+    "N-19",
+    "N-20",
+    "N-21",
+    "N-22"
+  ],
+  "failed": [
+    "N-17"
+  ],
+  "missing": [],
+  "extra": [],
+  "by_surface": {
+    "request-coverage": {
+      "passed": 1,
+      "total": 1
+    },
+    "response-coverage": {
+      "passed": 1,
+      "total": 1
+    },
+    "body-digest-and-algorithm": {
+      "passed": 1,
+      "total": 1
+    },
+    "connect-branch": {
+      "passed": 2,
+      "total": 2
+    },
+    "query-coverage": {
+      "passed": 1,
+      "total": 1
+    },
+    "signature-selection": {
+      "passed": 3,
+      "total": 3
+    },
+    "coverage": {
+      "passed": 1,
+      "total": 1
+    },
+    "body-binding": {
+      "passed": 2,
+      "total": 2
+    },
+    "validity-window": {
+      "passed": 3,
+      "total": 3
+    },
+    "profile-parameters": {
+      "passed": 2,
+      "total": 2
+    },
+    "audience-binding": {
+      "passed": 2,
+      "total": 2
+    },
+    "response-binding": {
+      "passed": 2,
+      "total": 2
+    },
+    "response-attribution": {
+      "passed": 2,
+      "total": 2
+    },
+    "key-and-algorithm-binding": {
+      "passed": 1,
+      "total": 1
+    },
+    "nonce-entropy": {
+      "passed": 1,
+      "total": 1
+    },
+    "error-surface": {
+      "passed": 0,
+      "total": 1
+    },
+    "coverage-negotiation": {
+      "passed": 1,
+      "total": 1
+    },
+    "validation-order": {
+      "passed": 1,
+      "total": 1
+    },
+    "connect-response-branch": {
+      "passed": 1,
+      "total": 1
+    }
+  },
+  "valid_run": true,
+  "errors": []
+}

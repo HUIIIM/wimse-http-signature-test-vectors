@@ -1,0 +1,9 @@
+{
+  "result": "PASS",
+  "decision_vectors": 29,
+  "positive": 6,
+  "negative_or_behavior": 23,
+  "observations": 4,
+  "ids_checked_against_posted_02": 33,
+  "errors": []
+}
