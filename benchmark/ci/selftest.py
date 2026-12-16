@@ -213,6 +213,12 @@ def known_runs_cases(tmp):
     (reg_dir / "runs" / "named.json").write_text(json.dumps(named))
     rc, out = reg([dict(entry, id="n", report="runs/named.json")], "k14")
     record("K14 real names merely containing 'synthetic'/'selftest' -> accepted", rc == 0, json.dumps(out.get("errors")))
+    shutil.copy(reg_dir / "runs" / "fixture.json", reg_dir / "runs" / "copy.json")
+    rc, out = reg([entry, dict(entry, id="copy", report="runs/copy.json")], "k15")
+    record("K15 byte-identical copy under another file name -> FAIL", rc == 1 and any("already registered" in e for e in out["errors"]))
+    readme.write_text(head + "| acme_ | x | y | 28/29 | 2026-12-16 |\n" + tail)
+    record("K16 run id ending in '_' with a correct row -> no table errors",
+           ckr.check_readme_table(readme, {"runs": [dict(entry, id="acme_")]}) == [])
 
 
 def main():

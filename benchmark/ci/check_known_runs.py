@@ -35,8 +35,8 @@ def check_readme_table(readme_path, registry):
     if not runs:
         ok = len(cells) == 1 and cells[0][0] == "—"
         return [] if ok else [f"{readme_path.name}: registry is empty but Known runs table lists unregistered row(s) {[c[0] for c in cells]}"]
-    want = {(r.get("id"), r.get("claimed_score")) for r in runs}
-    listed = [(norm(c[0]), norm(c[3])) for c in cells if len(c) >= 4]
+    want = {(norm(str(r.get("id"))), norm(str(r.get("claimed_score")))) for r in runs}
+    listed = [(norm(c[0]), norm(c[3])) for c in cells if len(c) >= 5]
     have = set(listed)
     errs = []
     dups = sorted({x for x in listed if listed.count(x) > 1})
@@ -76,10 +76,15 @@ def check(registry_path, readme=None):
         if runs_dir not in report_path.parents or not report_path.is_file():
             errors.append(f"{tag}: report {entry['report']!r} not a file under runs/")
             continue
-        if report_path in seen_reports:
-            errors.append(f"{tag}: report {entry['report']!r} already registered as {seen_reports[report_path]}")
-        seen_reports.setdefault(report_path, tag)
         report = json.loads(report_path.read_text())
+        # Same file, or the same report content under another file name, counts as registered twice.
+        fingerprint = json.dumps(report, sort_keys=True)
+        for key in (report_path, fingerprint):
+            if key in seen_reports:
+                errors.append(f"{tag}: report {entry['report']!r} already registered as {seen_reports[key]}")
+                break
+        seen_reports.setdefault(report_path, tag)
+        seen_reports.setdefault(fingerprint, tag)
         for e in validator.iter_errors(report):
             errors.append(f"{tag}: schema: {'/'.join(map(str, e.path)) or '<root>'}: {e.message}")
         if report.get("benchmark_version") != bench["version"]:
