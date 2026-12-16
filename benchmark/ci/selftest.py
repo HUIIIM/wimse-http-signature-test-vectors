@@ -135,6 +135,11 @@ def validator_cases(tmp):
     bad.write_text("\n".join(i for i in ids if i != "N-09b") + "\n")
     rc, out = run([BENCH / "validate_benchmark.py", bad])
     record("V7 text lacking N-09b -> FAIL naming N-09b", rc == 1 and any("N-09b" in e for e in out.get("errors", [])))
+    only_b = tmp / "draft-no-n09.txt"
+    only_b.write_text("\n".join(i for i in ids if i != "N-09") + "\n")
+    rc, out = run([BENCH / "validate_benchmark.py", only_b])
+    record("V8 text with N-09b but no bare N-09 -> FAIL naming N-09",
+           rc == 1 and any("'N-09'" in e for e in out.get("errors", [])), json.dumps(out.get("errors")))
 
 
 def known_runs_cases(tmp):
@@ -145,7 +150,10 @@ def known_runs_cases(tmp):
     (reg_dir / "runs").mkdir(parents=True)
     rep = synth(True)
     rep["implementer"] = "CI fixture"
+    rep["implementation"] = {"name": "ci-fixture", "version_or_commit": "ci"}
     next(x for x in rep["results"] if x["id"] == "N-17")["conformant"] = False
+    for x in rep["results"]:
+        x["notes"] = "CI fixture"  # differs from the published self-test results, same 28/29 reading
     (reg_dir / "runs" / "fixture.json").write_text(json.dumps(rep))
 
     def reg(entries, name):
@@ -164,6 +172,35 @@ def known_runs_cases(tmp):
     record("K3 synthetic self-test registered as a run -> FAIL", rc == 1 and any("self-test" in e for e in out["errors"]))
     rc, out = reg([dict(entry, report="../../etc/passwd")], "k4")
     record("K4 report outside runs/ -> FAIL", rc == 1 and any("not a file under runs/" in e for e in out["errors"]))
+
+    disguised = copy.deepcopy(base_input)
+    disguised["implementer"] = "Totally Real Vendor"
+    (reg_dir / "runs" / "disguised.json").write_text(json.dumps(disguised))
+    rc, out = reg([dict(entry, id="d", report="runs/disguised.json")], "k5")
+    record("K5 self-test input under a new implementer name -> FAIL", rc == 1 and any("self-test" in e for e in out["errors"]),
+           json.dumps(out["errors"]))
+    renamed = copy.deepcopy(rep)
+    renamed["implementation"] = {"name": "synthetic", "version_or_commit": "x"}
+    (reg_dir / "runs" / "renamed.json").write_text(json.dumps(renamed))
+    rc, out = reg([dict(entry, id="r", report="runs/renamed.json")], "k6")
+    record("K6 implementation named 'synthetic' -> FAIL", rc == 1 and any("synthetic" in e for e in out["errors"]))
+    rc, out = reg([entry, dict(entry, id="fixture-again")], "k7")
+    record("K7 same report registered under two ids -> FAIL", rc == 1 and any("already registered" in e for e in out["errors"]))
+
+    # README table must mirror the registry.
+    sys.path.insert(0, str(BENCH / "ci"))
+    import check_known_runs as ckr
+    readme = tmp / "README.md"
+    head = "## Known runs\n\n| Run | Implementation | Commit | Score | Submitted |\n|-----|-----|-----|-----|-----|\n"
+    tail = "\n## Citation\n"
+    readme.write_text(head + "| — | No independent run of benchmark 1.1 is registered yet. | | | |\n" + tail)
+    record("K8 empty registry + placeholder table -> no table errors", ckr.check_readme_table(readme, {"runs": []}) == [])
+    record("K9 registered run missing from table -> table error",
+           any("lacks" in e for e in ckr.check_readme_table(readme, {"runs": [entry]})))
+    readme.write_text(head + "| fixture | synthetic | ci | 28/29 | 2026-12-16 |\n" + tail)
+    record("K10 table row matches registry -> no table errors", ckr.check_readme_table(readme, {"runs": [entry]}) == [])
+    record("K11 table lists a run the registry lacks -> table error",
+           any("unregistered" in e for e in ckr.check_readme_table(readme, {"runs": []})))
 
 
 def main():

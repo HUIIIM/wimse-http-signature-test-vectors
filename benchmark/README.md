@@ -47,7 +47,7 @@ Runs register themselves. To add yours, open a pull request that adds:
 }
 ```
 
-CI (`benchmark/ci/check_known_runs.py`) re-scores every registered report with `score_run.py`. The pull request fails if the report does not validate, is incomplete or duplicated, is a synthetic self-test, or if `claimed_score` differs from what the scorer reads. Failing runs are accepted and listed as they are; the registry records what was run, not who passed.
+Add a matching row to the table below in the same pull request (run id and score must equal the registry entry). CI (`benchmark/ci/check_known_runs.py`) re-scores every registered report with `score_run.py`, and the check fails if a report does not validate against the schema, is incomplete or has duplicated vector results, is registered twice, is marked synthetic or self-test (or reuses the published self-test results), if `claimed_score` differs from what the scorer reads, or if this table does not mirror `known-runs.json`. The synthetic check is a tripwire, not proof that a run is independent; review of the registering pull request is the control for that. Failing runs are accepted and listed as they are; the registry records what was run, not who passed.
 
 | Run | Implementation | Commit | Score | Submitted |
 |-----|----------------|--------|-------|-----------|
@@ -55,7 +55,7 @@ CI (`benchmark/ci/check_known_runs.py`) re-scores every registered report with `
 
 ## Continuous integration
 
-`.github/workflows/benchmark-ci.yml` runs on every push and pull request:
+`.github/workflows/benchmark-ci.yml` runs on every pull request, on pushes to `主要` and `claude/**` branches, and on manual dispatch. Its checks report status on each commit and pull request; they block a merge only if `主要` is configured to require them, which it currently is not.
 
 - **validation** — `validate_benchmark.py` offline, then against the posted `-02` text fetched from the IETF archive (MD5 pinned to `066afd3f54ea5ab3a1677d7f4cbba5fd`); the result must equal the committed `validation-2026-12-11.json` (PASS, 33 IDs).
 - **self-test** — `ci/selftest.py` feeds synthetic runs to `score_run.py`, mutated packages to `validate_benchmark.py`, and fixture registries to the known-runs check, each with a reading fixed in advance (for example: the published self-test input must reproduce `scorer-selftest-2026-12-11.json` exactly, 28/29 with N-17 failed; an omitted N-09b must make the run invalid). All inputs are synthetic; none is an implementation run.

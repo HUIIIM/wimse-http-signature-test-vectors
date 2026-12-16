@@ -9,6 +9,10 @@ on:
 permissions:
   contents: read
 
+defaults:
+  run:
+    shell: bash  # GitHub runs this as bash --noprofile --norc -eo pipefail
+
 jobs:
   validate:
     name: benchmark package validation

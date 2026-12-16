@@ -11,6 +11,7 @@ true statement, not an error).
 """
 import json
 import pathlib
+import re
 import subprocess
 import sys
 
@@ -20,12 +21,35 @@ BENCH = pathlib.Path(__file__).resolve().parent.parent
 REQUIRED = ("id", "implementer", "implementation", "version_or_commit", "report", "claimed_score", "submitted")
 
 
-def check(registry_path):
+def check_readme_table(readme_path, registry):
+    """The README Known runs table must mirror the registry: one row per run, same id and score."""
+    text = readme_path.read_text()
+    m = re.search(r"^## Known runs\n(.*?)(?=^## )", text, re.S | re.M)
+    if not m:
+        return [f"{readme_path.name}: no '## Known runs' section"]
+    rows = [r for r in m.group(1).splitlines() if r.startswith("|")][2:]
+    cells = [[c.strip() for c in r.strip("|").split("|")] for r in rows]
+    runs = registry.get("runs", [])
+    if not runs:
+        ok = len(cells) == 1 and cells[0][0] == "—"
+        return [] if ok else [f"{readme_path.name}: registry is empty but Known runs table lists unregistered row(s) {[c[0] for c in cells]}"]
+    want = {(r.get("id"), r.get("claimed_score")) for r in runs}
+    have = {(c[0].strip("`"), c[3]) for c in cells if len(c) >= 4}
+    errs = []
+    if want - have:
+        errs.append(f"{readme_path.name}: Known runs table lacks {sorted(want - have)}")
+    if have - want:
+        errs.append(f"{readme_path.name}: Known runs table lists unregistered {sorted(have - want)}")
+    return errs
+
+
+def check(registry_path, readme=None):
     registry = json.loads(registry_path.read_text())
     bench = json.loads((BENCH / "benchmark.json").read_text())
     schema = json.loads((BENCH / "run-report.schema.json").read_text())
     validator = jsonschema.Draft202012Validator(schema, format_checker=jsonschema.FormatChecker())
-    errors, rows, seen = [], [], set()
+    selftest_results = json.loads((BENCH / "scorer-selftest-input.json").read_text())["results"]
+    errors, rows, seen, seen_reports = [], [], set(), {}
 
     if registry.get("benchmark_version") != bench["version"]:
         errors.append(f"registry benchmark_version {registry.get('benchmark_version')!r} != {bench['version']!r}")
@@ -44,13 +68,21 @@ def check(registry_path):
         if runs_dir not in report_path.parents or not report_path.is_file():
             errors.append(f"{tag}: report {entry['report']!r} not a file under runs/")
             continue
+        if report_path in seen_reports:
+            errors.append(f"{tag}: report {entry['report']!r} already registered as {seen_reports[report_path]}")
+        seen_reports.setdefault(report_path, tag)
         report = json.loads(report_path.read_text())
         for e in validator.iter_errors(report):
             errors.append(f"{tag}: schema: {'/'.join(map(str, e.path)) or '<root>'}: {e.message}")
         if report.get("benchmark_version") != bench["version"]:
             errors.append(f"{tag}: report benchmark_version {report.get('benchmark_version')!r}")
-        if "SELF-TEST" in report.get("implementer", "").upper():
-            errors.append(f"{tag}: synthetic self-test report cannot be registered as a run")
+        impl = report.get("implementation") if isinstance(report.get("implementation"), dict) else {}
+        markers = " ".join(str(x) for x in (report.get("implementer", ""), impl.get("name", ""),
+                                             impl.get("version_or_commit", ""))).lower()
+        if "self-test" in markers or "selftest" in markers or "synthetic" in markers:
+            errors.append(f"{tag}: report is marked synthetic/self-test and cannot be registered as a run")
+        if report.get("results") == selftest_results:
+            errors.append(f"{tag}: results are identical to the published scorer self-test input")
         proc = subprocess.run(
             [sys.executable, str(BENCH / "score_run.py"), str(report_path)],
             capture_output=True, text=True,
@@ -67,14 +99,19 @@ def check(registry_path):
         rows.append({"id": tag, "claimed": entry["claimed_score"], "scored": scored["score"],
                      "valid_run": scored["valid_run"], "failed": scored["failed"]})
 
+    if readme is not None:
+        errors.extend(check_readme_table(readme, registry))
+
     out = {"result": "PASS" if not errors else "FAIL", "registered_runs": len(registry.get("runs", [])),
            "runs": rows, "errors": errors}
     return out
 
 
 def main():
-    path = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else BENCH / "known-runs.json"
-    out = check(path.resolve())
+    if len(sys.argv) > 1:
+        out = check(pathlib.Path(sys.argv[1]).resolve())
+    else:
+        out = check(BENCH / "known-runs.json", readme=BENCH / "README.md")
     print(json.dumps(out, indent=2, ensure_ascii=False))
     return 0 if out["result"] == "PASS" else 1
 
