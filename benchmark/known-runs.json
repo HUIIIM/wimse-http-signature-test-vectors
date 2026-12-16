@@ -1,0 +1,5 @@
+{
+  "benchmark_version": "1.1",
+  "note": "Self-registered independent runs of benchmark 1.1. Each entry points at a run report under benchmark/runs/; CI re-scores every report with score_run.py and fails if the scorer's reading differs from claimed_score. Synthetic or self-test reports are not accepted here.",
+  "runs": []
+}

@@ -90,9 +90,12 @@ results. v4 adds only the `N-09b`
 boundary vector on top of v3. The revision history is in
 `vectors/v4/source.md` §0.
 
-This repository currently contains wave W1 (first cut): the canonical JSON form of the
-set, the extraction log and the validator. A reference runner that executes each
-vector's decision rule, plus CI, will follow in later waves.
+This repository contains the canonical JSON form of the set, the extraction log, the
+validator and the scored benchmark package. GitHub Actions (`benchmark-ci`) gates the
+benchmark package: schema/count validation against the posted -02 text, a scorer and
+validator self-test on synthetic runs, and re-scoring of self-registered runs (see
+`benchmark/README.md`, *Known runs*). A reference runner that executes each vector's
+decision rule will follow in a later wave.
 
 ## ⚠ Test keys only
 
@@ -105,6 +108,7 @@ anything other than reproducing these vectors.
 ```
 README.md
 CITATION.cff
+.github/workflows/benchmark-ci.yml  # CI gate for the benchmark package
 benchmark/
   README.md                  # scoring ruling and how to report a run
   benchmark.json             # 29 decision vectors + 4 observations, expected outcomes and labels
@@ -115,6 +119,10 @@ benchmark/
   run-log-2026-12-11.md      # what was run, what is synthetic, and the honest limits
   scorer-selftest-input.json # synthetic scorer self-test, not an implementation
   scorer-selftest-2026-12-11.json
+  known-runs.json            # self-registered independent runs, re-scored by CI
+  runs/                      # run reports referenced from known-runs.json
+  ci/selftest.py             # CI self-test: synthetic runs with readings fixed in advance
+  ci/check_known_runs.py     # CI: re-score every registered run against its claimed score
 schema/
   vectors.schema.json      # JSON Schema (2020-12) for vectors.json
 taxonomy/
