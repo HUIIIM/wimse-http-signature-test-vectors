@@ -201,6 +201,18 @@ def known_runs_cases(tmp):
     record("K10 table row matches registry -> no table errors", ckr.check_readme_table(readme, {"runs": [entry]}) == [])
     record("K11 table lists a run the registry lacks -> table error",
            any("unregistered" in e for e in ckr.check_readme_table(readme, {"runs": []})))
+    readme.write_text(head + "| fixture | synthetic | ci | 28/29 | 2026-12-16 |\n" * 2 + tail)
+    record("K12 duplicated table row -> table error",
+           any("repeats" in e for e in ckr.check_readme_table(readme, {"runs": [entry]})))
+    readme.write_text(head + "| `fixture` | acme \\| verifier | `ci` | **28/29** | 2026-12-16 |\n" + tail)
+    record("K13 escaped pipe and formatted score in a correct row -> no table errors",
+           ckr.check_readme_table(readme, {"runs": [entry]}) == [], json.dumps(ckr.check_readme_table(readme, {"runs": [entry]})))
+    named = copy.deepcopy(rep)
+    named["implementer"] = "Synthetic Systems GmbH"
+    named["implementation"] = {"name": "selftest-free-verifier", "version_or_commit": "v1.0"}
+    (reg_dir / "runs" / "named.json").write_text(json.dumps(named))
+    rc, out = reg([dict(entry, id="n", report="runs/named.json")], "k14")
+    record("K14 real names merely containing 'synthetic'/'selftest' -> accepted", rc == 0, json.dumps(out.get("errors")))
 
 
 def main():

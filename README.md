@@ -91,10 +91,12 @@ boundary vector on top of v3. The revision history is in
 `vectors/v4/source.md` §0.
 
 This repository contains the canonical JSON form of the set, the extraction log, the
-validator and the scored benchmark package. GitHub Actions (`benchmark-ci`) gates the
-benchmark package: schema/count validation against the posted -02 text, a scorer and
-validator self-test on synthetic runs, and re-scoring of self-registered runs (see
-`benchmark/README.md`, *Known runs*). A reference runner that executes each vector's
+validator and the scored benchmark package. GitHub Actions (`benchmark-ci`) checks the
+benchmark package on every pull request: schema/count validation against the posted -02
+text, a scorer and validator self-test on synthetic runs, and re-scoring of
+self-registered runs (see `benchmark/README.md`, *Known runs* and *Continuous
+integration*). The checks report status; `主要` does not currently require them to pass
+before a merge. A reference runner that executes each vector's
 decision rule will follow in a later wave.
 
 ## ⚠ Test keys only
@@ -108,7 +110,7 @@ anything other than reproducing these vectors.
 ```
 README.md
 CITATION.cff
-.github/workflows/benchmark-ci.yml  # CI gate for the benchmark package
+.github/workflows/benchmark-ci.yml  # CI checks for the benchmark package (not a required status on 主要)
 benchmark/
   README.md                  # scoring ruling and how to report a run
   benchmark.json             # 29 decision vectors + 4 observations, expected outcomes and labels

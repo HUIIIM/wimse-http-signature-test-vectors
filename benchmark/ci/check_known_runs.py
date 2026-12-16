@@ -28,14 +28,22 @@ def check_readme_table(readme_path, registry):
     if not m:
         return [f"{readme_path.name}: no '## Known runs' section"]
     rows = [r for r in m.group(1).splitlines() if r.startswith("|")][2:]
-    cells = [[c.strip() for c in r.strip("|").split("|")] for r in rows]
+    # Split on unescaped pipes only; `\|` stays inside a cell.
+    cells = [[c.replace("\\|", "|").strip() for c in re.split(r"(?<!\\)\|", r.strip().strip("|"))] for r in rows]
+    norm = lambda s: s.strip().strip("`*_ ").strip()
     runs = registry.get("runs", [])
     if not runs:
         ok = len(cells) == 1 and cells[0][0] == "—"
         return [] if ok else [f"{readme_path.name}: registry is empty but Known runs table lists unregistered row(s) {[c[0] for c in cells]}"]
     want = {(r.get("id"), r.get("claimed_score")) for r in runs}
-    have = {(c[0].strip("`"), c[3]) for c in cells if len(c) >= 4}
+    listed = [(norm(c[0]), norm(c[3])) for c in cells if len(c) >= 4]
+    have = set(listed)
     errs = []
+    dups = sorted({x for x in listed if listed.count(x) > 1})
+    if dups:
+        errs.append(f"{readme_path.name}: Known runs table repeats {dups}")
+    if len(listed) != len(cells):
+        errs.append(f"{readme_path.name}: Known runs table has row(s) with fewer than 5 columns")
     if want - have:
         errs.append(f"{readme_path.name}: Known runs table lacks {sorted(want - have)}")
     if have - want:
@@ -77,9 +85,11 @@ def check(registry_path, readme=None):
         if report.get("benchmark_version") != bench["version"]:
             errors.append(f"{tag}: report benchmark_version {report.get('benchmark_version')!r}")
         impl = report.get("implementation") if isinstance(report.get("implementation"), dict) else {}
-        markers = " ".join(str(x) for x in (report.get("implementer", ""), impl.get("name", ""),
-                                             impl.get("version_or_commit", ""))).lower()
-        if "self-test" in markers or "selftest" in markers or "synthetic" in markers:
+        # Match the markers the published self-test uses, not any name that contains the word:
+        # "SCORER SELF-TEST" in implementer, or a bare "synthetic" / "self-test" field value.
+        marks = {str(x).strip().lower() for x in (impl.get("name", ""), impl.get("version_or_commit", ""))}
+        if (re.search(r"\bscorer self-?test\b", str(report.get("implementer", "")), re.I)
+                or marks & {"synthetic", "self-test", "selftest"}):
             errors.append(f"{tag}: report is marked synthetic/self-test and cannot be registered as a run")
         if report.get("results") == selftest_results:
             errors.append(f"{tag}: results are identical to the published scorer self-test input")
