@@ -1,0 +1,65 @@
+name: benchmark-ci
+
+on:
+  push:
+    branches: ["主要", "claude/**"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash  # GitHub runs this as bash --noprofile --norc -eo pipefail
+
+jobs:
+  validate:
+    name: benchmark package validation
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Offline validation (validate_benchmark.py)
+        run: |
+          python3 benchmark/validate_benchmark.py | tee offline.json
+          test "$(jq -r .result offline.json)" = PASS
+      - name: Fetch posted -02 text and pin its MD5
+        run: |
+          curl -fsSL --retry 5 --retry-all-errors --retry-delay 5 \
+            -o draft-02.txt \
+            https://www.ietf.org/archive/id/draft-miao-wimse-http-signature-test-vectors-02.txt
+          echo "066afd3f54ea5ab3a1677d7f4cbba5fd  draft-02.txt" | md5sum -c -
+      - name: Validation against the posted -02 must equal the committed reading
+        run: |
+          python3 benchmark/validate_benchmark.py draft-02.txt | tee against-02.json
+          jq -S . against-02.json > a.json
+          jq -S . benchmark/validation-2026-12-11.json > b.json
+          diff -u b.json a.json
+          echo "against -02: $(jq -c '{result, ids_checked_against_posted_02, errors}' against-02.json)"
+
+  selftest:
+    name: validator + scorer + known-runs self-test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python3 -m pip install "jsonschema>=4.18,<5"
+      - name: Synthetic runs with fixed readings
+        run: python3 benchmark/ci/selftest.py
+
+  known-runs:
+    name: known runs re-scored
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python3 -m pip install "jsonschema>=4.18,<5"
+      - name: Re-score every registered run
+        run: python3 benchmark/ci/check_known_runs.py
