@@ -30,8 +30,8 @@ SCOPE_NOTE = (
     "old-base anti-mixing evidence, firmware data preparation, merged "
     "report. NOT in this batch: any verdict that requires reconstructing "
     "a signature base through the BASE stage (the corrected-base side of "
-    "the anti-mixing firmware); that chain is gated on open item U4 "
-    "(RFC 9421 section 2.5 @signature-params normalisation) and its "
+    "the anti-mixing firmware); bounty not open: gate-1 residuals "
+    "pending (co-review signature B; attachment-leg residual), and its "
     "verdict fields are explicitly null in the firmware data."
 )
 
