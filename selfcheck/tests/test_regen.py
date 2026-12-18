@@ -69,7 +69,7 @@ def test_firmware_corrected_verdicts_not_judged_bounty_not_open(data: dict) -> N
     assert len(entries) == 4
     for entry in entries:
         assert entry["corrected_base_verdict"] is None
-        assert "not open" in entry["corrected_base_note"]
+        assert entry["corrected_base_note"].startswith("Not judged in batch W2b. Bounty not open: gate-1 residuals pending")
 
 
 def test_full_report_passes() -> None:
