@@ -4,7 +4,7 @@
   "draft_version": "draft-ietf-wimse-http-signature-08",
   "source": {
     "file": "source.md",
-    "md5": "5df4f19a8a4a7f0ddd0ff792d0f09bc4",
+    "md5": "168f737c09998316feb14e53fbbd86e0",
     "archive_doi": "10.5281/zenodo.24203971",
     "previous_version_doi": "10.5281/zenodo.24184599",
     "license": "CC-BY-4.0"
@@ -225,7 +225,7 @@
       "set_version": "v4",
       "draft_version": "-08",
       "source_anchor": {
-        "md5": "5df4f19a8a4a7f0ddd0ff792d0f09bc4",
+        "md5": "168f737c09998316feb14e53fbbd86e0",
         "section": "3",
         "entry": "P-01",
         "lines": [
@@ -333,7 +333,7 @@
       "set_version": "v4",
       "draft_version": "-08",
       "source_anchor": {
-        "md5": "5df4f19a8a4a7f0ddd0ff792d0f09bc4",
+        "md5": "168f737c09998316feb14e53fbbd86e0",
         "section": "3",
         "entry": "P-02",
         "lines": [
@@ -434,7 +434,7 @@
       "set_version": "v4",
       "draft_version": "-08",
       "source_anchor": {
-        "md5": "5df4f19a8a4a7f0ddd0ff792d0f09bc4",
+        "md5": "168f737c09998316feb14e53fbbd86e0",
         "section": "3",
         "entry": "P-03",
         "lines": [
@@ -514,7 +514,7 @@
       "set_version": "v4",
       "draft_version": "-08",
       "source_anchor": {
-        "md5": "5df4f19a8a4a7f0ddd0ff792d0f09bc4",
+        "md5": "168f737c09998316feb14e53fbbd86e0",
         "section": "3",
         "entry": "P-04",
         "lines": [
@@ -581,7 +581,7 @@
       "set_version": "v4",
       "draft_version": "-08",
       "source_anchor": {
-        "md5": "5df4f19a8a4a7f0ddd0ff792d0f09bc4",
+        "md5": "168f737c09998316feb14e53fbbd86e0",
         "section": "3",
         "entry": "P-05",
         "lines": [
@@ -640,7 +640,7 @@
       "set_version": "v4",
       "draft_version": "-08",
       "source_anchor": {
-        "md5": "5df4f19a8a4a7f0ddd0ff792d0f09bc4",
+        "md5": "168f737c09998316feb14e53fbbd86e0",
         "section": "3",
         "entry": "P-06",
         "lines": [
@@ -705,7 +705,7 @@
       "set_version": "v4",
       "draft_version": "-08",
       "source_anchor": {
-        "md5": "5df4f19a8a4a7f0ddd0ff792d0f09bc4",
+        "md5": "168f737c09998316feb14e53fbbd86e0",
         "section": "4",
         "entry": "N-01",
         "lines": [
@@ -719,7 +719,7 @@
           "doc": "draft-ietf-wimse-http-signature-08",
           "section": "3",
           "quote_head": "The following derived components",
-          "quote_tail": "@method, @path, @query",
+          "quote_tail": "* @query",
           "quote_source": "entry-anchor"
         }
       ],
@@ -760,7 +760,7 @@
       "set_version": "v4",
       "draft_version": "-08",
       "source_anchor": {
-        "md5": "5df4f19a8a4a7f0ddd0ff792d0f09bc4",
+        "md5": "168f737c09998316feb14e53fbbd86e0",
         "section": "4",
         "entry": "N-02",
         "lines": [
@@ -815,7 +815,7 @@
       "set_version": "v4",
       "draft_version": "-08",
       "source_anchor": {
-        "md5": "5df4f19a8a4a7f0ddd0ff792d0f09bc4",
+        "md5": "168f737c09998316feb14e53fbbd86e0",
         "section": "4",
         "entry": "N-03",
         "lines": [
@@ -871,7 +871,7 @@
       "set_version": "v4",
       "draft_version": "-08",
       "source_anchor": {
-        "md5": "5df4f19a8a4a7f0ddd0ff792d0f09bc4",
+        "md5": "168f737c09998316feb14e53fbbd86e0",
         "section": "4",
         "entry": "N-04",
         "lines": [
@@ -928,7 +928,7 @@
       "set_version": "v4",
       "draft_version": "-08",
       "source_anchor": {
-        "md5": "5df4f19a8a4a7f0ddd0ff792d0f09bc4",
+        "md5": "168f737c09998316feb14e53fbbd86e0",
         "section": "4",
         "entry": "N-05",
         "lines": [
@@ -941,8 +941,8 @@
         {
           "doc": "draft-ietf-wimse-http-signature-08",
           "section": "3",
-          "quote_head": "the following signature parameters",
-          "quote_tail": "created, expires, nonce, tag",
+          "quote_head": "For both requests and responses, the following signature parameters",
+          "quote_tail": "tag - the value for implementations",
           "quote_source": "entry-anchor"
         }
       ],
@@ -983,7 +983,7 @@
       "set_version": "v4",
       "draft_version": "-08",
       "source_anchor": {
-        "md5": "5df4f19a8a4a7f0ddd0ff792d0f09bc4",
+        "md5": "168f737c09998316feb14e53fbbd86e0",
         "section": "4",
         "entry": "N-06",
         "lines": [
@@ -997,7 +997,7 @@
           "doc": "draft-ietf-wimse-http-signature-08",
           "section": "3",
           "quote_head": "The following signature parameters",
-          "quote_tail": "NOT be used: keyid",
+          "quote_tail": "keyid - The signing key is sent",
           "quote_source": "entry-anchor"
         }
       ],
@@ -1039,7 +1039,7 @@
       "set_version": "v4",
       "draft_version": "-08",
       "source_anchor": {
-        "md5": "5df4f19a8a4a7f0ddd0ff792d0f09bc4",
+        "md5": "168f737c09998316feb14e53fbbd86e0",
         "section": "4",
         "entry": "N-07",
         "lines": [
@@ -1095,7 +1095,7 @@
       "set_version": "v4",
       "draft_version": "-08",
       "source_anchor": {
-        "md5": "5df4f19a8a4a7f0ddd0ff792d0f09bc4",
+        "md5": "168f737c09998316feb14e53fbbd86e0",
         "section": "4",
         "entry": "N-08",
         "lines": [
@@ -1152,7 +1152,7 @@
       "set_version": "v4",
       "draft_version": "-08",
       "source_anchor": {
-        "md5": "5df4f19a8a4a7f0ddd0ff792d0f09bc4",
+        "md5": "168f737c09998316feb14e53fbbd86e0",
         "section": "4",
         "entry": "N-09",
         "lines": [
@@ -1219,7 +1219,7 @@
       "set_version": "v4",
       "draft_version": "-08",
       "source_anchor": {
-        "md5": "5df4f19a8a4a7f0ddd0ff792d0f09bc4",
+        "md5": "168f737c09998316feb14e53fbbd86e0",
         "section": "4",
         "entry": "N-09b",
         "lines": [
@@ -1302,7 +1302,7 @@
       "set_version": "v4",
       "draft_version": "-08",
       "source_anchor": {
-        "md5": "5df4f19a8a4a7f0ddd0ff792d0f09bc4",
+        "md5": "168f737c09998316feb14e53fbbd86e0",
         "section": "4",
         "entry": "N-10",
         "lines": [
@@ -1316,7 +1316,7 @@
           "doc": "draft-ietf-wimse-http-signature-08",
           "section": "3.2",
           "quote_head": "The recipient MUST verify",
-          "quote_tail": "of RFC 3986 §6.2.1",
+          "quote_tail": "Section 6.2.1 of [RFC3986]",
           "quote_source": "entry-anchor"
         }
       ],
@@ -1357,7 +1357,7 @@
       "set_version": "v4",
       "draft_version": "-08",
       "source_anchor": {
-        "md5": "5df4f19a8a4a7f0ddd0ff792d0f09bc4",
+        "md5": "168f737c09998316feb14e53fbbd86e0",
         "section": "4",
         "entry": "N-11",
         "lines": [
@@ -1371,7 +1371,7 @@
           "doc": "draft-ietf-wimse-http-signature-08",
           "section": "3",
           "quote_head": "For requests only, the",
-          "quote_tail": "be included: wimse-aud",
+          "quote_tail": "wimse-aud (Section 3.2)",
           "quote_source": "entry-anchor"
         }
       ],
@@ -1412,7 +1412,7 @@
       "set_version": "v4",
       "draft_version": "-08",
       "source_anchor": {
-        "md5": "5df4f19a8a4a7f0ddd0ff792d0f09bc4",
+        "md5": "168f737c09998316feb14e53fbbd86e0",
         "section": "4",
         "entry": "N-12",
         "lines": [
@@ -1465,7 +1465,7 @@
       "set_version": "v4",
       "draft_version": "-08",
       "source_anchor": {
-        "md5": "5df4f19a8a4a7f0ddd0ff792d0f09bc4",
+        "md5": "168f737c09998316feb14e53fbbd86e0",
         "section": "4",
         "entry": "N-13",
         "lines": [
@@ -1518,7 +1518,7 @@
       "set_version": "v4",
       "draft_version": "-08",
       "source_anchor": {
-        "md5": "5df4f19a8a4a7f0ddd0ff792d0f09bc4",
+        "md5": "168f737c09998316feb14e53fbbd86e0",
         "section": "4",
         "entry": "N-14",
         "lines": [
@@ -1573,7 +1573,7 @@
       "set_version": "v4",
       "draft_version": "-08",
       "source_anchor": {
-        "md5": "5df4f19a8a4a7f0ddd0ff792d0f09bc4",
+        "md5": "168f737c09998316feb14e53fbbd86e0",
         "section": "4",
         "entry": "N-15",
         "lines": [
@@ -1640,7 +1640,7 @@
       "set_version": "v4",
       "draft_version": "-08",
       "source_anchor": {
-        "md5": "5df4f19a8a4a7f0ddd0ff792d0f09bc4",
+        "md5": "168f737c09998316feb14e53fbbd86e0",
         "section": "4",
         "entry": "N-16",
         "lines": [
@@ -1685,7 +1685,7 @@
       "set_version": "v4",
       "draft_version": "-08",
       "source_anchor": {
-        "md5": "5df4f19a8a4a7f0ddd0ff792d0f09bc4",
+        "md5": "168f737c09998316feb14e53fbbd86e0",
         "section": "4",
         "entry": "N-17",
         "lines": [
@@ -1730,7 +1730,7 @@
       "set_version": "v4",
       "draft_version": "-08",
       "source_anchor": {
-        "md5": "5df4f19a8a4a7f0ddd0ff792d0f09bc4",
+        "md5": "168f737c09998316feb14e53fbbd86e0",
         "section": "4",
         "entry": "N-18",
         "lines": [
@@ -1775,7 +1775,7 @@
       "set_version": "v4",
       "draft_version": "-08",
       "source_anchor": {
-        "md5": "5df4f19a8a4a7f0ddd0ff792d0f09bc4",
+        "md5": "168f737c09998316feb14e53fbbd86e0",
         "section": "4",
         "entry": "N-19",
         "lines": [
@@ -1820,7 +1820,7 @@
       "set_version": "v4",
       "draft_version": "-08",
       "source_anchor": {
-        "md5": "5df4f19a8a4a7f0ddd0ff792d0f09bc4",
+        "md5": "168f737c09998316feb14e53fbbd86e0",
         "section": "4",
         "entry": "N-20",
         "lines": [
@@ -1865,7 +1865,7 @@
       "set_version": "v4",
       "draft_version": "-08",
       "source_anchor": {
-        "md5": "5df4f19a8a4a7f0ddd0ff792d0f09bc4",
+        "md5": "168f737c09998316feb14e53fbbd86e0",
         "section": "4",
         "entry": "N-21",
         "lines": [
@@ -1920,7 +1920,7 @@
       "set_version": "v4",
       "draft_version": "-08",
       "source_anchor": {
-        "md5": "5df4f19a8a4a7f0ddd0ff792d0f09bc4",
+        "md5": "168f737c09998316feb14e53fbbd86e0",
         "section": "4",
         "entry": "N-22",
         "lines": [
@@ -1965,7 +1965,7 @@
       "kind": "observation",
       "judged": false,
       "source_anchor": {
-        "md5": "5df4f19a8a4a7f0ddd0ff792d0f09bc4",
+        "md5": "168f737c09998316feb14e53fbbd86e0",
         "section": "5",
         "entry": "O-1",
         "lines": [
@@ -1989,7 +1989,7 @@
       "kind": "observation",
       "judged": false,
       "source_anchor": {
-        "md5": "5df4f19a8a4a7f0ddd0ff792d0f09bc4",
+        "md5": "168f737c09998316feb14e53fbbd86e0",
         "section": "5",
         "entry": "O-2",
         "lines": [
@@ -2013,7 +2013,7 @@
       "kind": "observation",
       "judged": false,
       "source_anchor": {
-        "md5": "5df4f19a8a4a7f0ddd0ff792d0f09bc4",
+        "md5": "168f737c09998316feb14e53fbbd86e0",
         "section": "5",
         "entry": "O-3",
         "lines": [
