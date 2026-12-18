@@ -4,7 +4,7 @@
 - Vectors MD5: `b08b4063023d6194d90d273ce343e1af`
 - Overall: **PASS** (17/17 judged checks pass)
 
-Scope: Batch W2b scope: key re-derivation, literal-base re-signing, old-base anti-mixing evidence, firmware data preparation, merged report. NOT in this batch: any verdict that requires reconstructing a signature base through the BASE stage (the corrected-base side of the anti-mixing firmware); that chain is gated on open item U4 (RFC 9421 section 2.5 @signature-params normalisation) and its verdict fields are explicitly null in the firmware data.
+Scope: Batch W2b scope: key re-derivation, literal-base re-signing, old-base anti-mixing evidence, firmware data preparation, merged report. NOT in this batch: any verdict that requires reconstructing a signature base through the BASE stage (the corrected-base side of the anti-mixing firmware); bounty not open: gate-1 residuals pending (co-review signature B; attachment-leg residual), and its verdict fields are explicitly null in the firmware data.
 
 ## key-rederivation -- PASS
 
