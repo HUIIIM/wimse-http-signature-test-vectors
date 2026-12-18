@@ -405,6 +405,16 @@ def main():
     ap.add_argument("--draft")
     args = ap.parse_args()
 
+    out = Path(args.out)
+    if out.exists() and not out.is_dir():
+        print(f"error: --out {out} exists and is not a directory", file=sys.stderr)
+        sys.exit(2)
+    try:
+        out.mkdir(parents=True, exist_ok=True)
+    except OSError as e:
+        print(f"error: cannot create --out directory {out}: {e.strerror or e}", file=sys.stderr)
+        sys.exit(2)
+
     src = Source(args.source)
     if src.md5 != EXPECTED_SOURCE_MD5:
         fail(f"source MD5 {src.md5} != expected {EXPECTED_SOURCE_MD5}")
@@ -726,8 +736,12 @@ def main():
         "vectors": vectors,
         "observations": observations,
     }
-    (out / "vectors.json").write_text(json.dumps(doc, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    write_log(out / "extraction-log.md", src, log, observations, checks, extra, prose_line, a07_line)
+    try:
+        (out / "vectors.json").write_text(json.dumps(doc, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        write_log(out / "extraction-log.md", src, log, observations, checks, extra, prose_line, a07_line)
+    except OSError as e:
+        print(f"error: cannot write to --out directory {out}: {e.strerror or e}", file=sys.stderr)
+        sys.exit(2)
     print(f"wrote {out / 'vectors.json'}: {len(vectors)} vectors ({n_pos} positive / {n_neg} negative), "
           f"{len(observations)} observations")
 
