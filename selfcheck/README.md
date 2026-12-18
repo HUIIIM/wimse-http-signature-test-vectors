@@ -13,7 +13,8 @@ implemented in `selfcheck/regen/`:
   pins the pre-correction (`@query` without the leading `?`) bases and
   their deterministic signatures as data; the old signatures are
   verified on the old bases. The corrected-base verdicts are null
-  pending open item U4 and are not judged by this batch.
+  (bounty not open: gate-1 residuals pending -- co-review signature B;
+  attachment-leg residual) and are not judged by this batch.
 
 Run from the repository root (requires Python 3.11+ and the
 `cryptography` package):
