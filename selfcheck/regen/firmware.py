@@ -19,9 +19,10 @@ Item 3 verifies each old signature on its old base (pipeline-equivalence
 evidence).  The corrected-base side -- old signatures must fail on the
 corrected bases -- is prepared here as data only: its verdict fields are
 explicitly null in this batch because rendering that verdict requires
-the BASE-stage reconstruction chain, which is gated on open item U4
-(the RFC 9421 section 2.5 normalisation detail for
-``@signature-params``).  It is not judged here.
+the BASE-stage reconstruction chain.  That chain is exercised only
+under the bounty programme, which is not open: its opening conditions
+are not yet met (Gate 1 still awaits the B signature and the
+attachment residuals).  It is not judged here.
 """
 
 from __future__ import annotations
@@ -90,11 +91,11 @@ def build_firmware(
                 "old_base_verdict": None,
                 "corrected_base_verdict": None,
                 "corrected_base_note": (
-                    "PENDING U4: not judged in batch W2b. The verdict "
-                    "(old signature must fail on the corrected base) is "
-                    "rendered only after the BASE-stage reconstruction "
-                    "chain is settled (open item U4, RFC 9421 section 2.5 "
-                    "@signature-params normalisation)."
+                    "Not judged in batch W2b. The verdict (old signature "
+                    "must fail on the corrected base) is rendered only "
+                    "under the bounty programme, which is not open: its "
+                    "opening conditions are not yet met (Gate 1 still "
+                    "awaits the B signature and the attachment residuals)."
                 ),
             }
         )
