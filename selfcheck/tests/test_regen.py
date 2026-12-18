@@ -64,12 +64,12 @@ def test_old_base_differs_by_exactly_the_question_mark(data: dict) -> None:
     assert len(corrected) - len(old) == 1
 
 
-def test_firmware_corrected_verdicts_pending_u4(data: dict) -> None:
+def test_firmware_corrected_verdicts_not_judged_bounty_not_open(data: dict) -> None:
     entries = build_firmware(data["vectors"], derived_keys())
     assert len(entries) == 4
     for entry in entries:
         assert entry["corrected_base_verdict"] is None
-        assert "PENDING U4" in entry["corrected_base_note"]
+        assert "not open" in entry["corrected_base_note"]
 
 
 def test_full_report_passes() -> None:
