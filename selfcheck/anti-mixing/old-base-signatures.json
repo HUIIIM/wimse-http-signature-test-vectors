@@ -14,7 +14,7 @@
       "old_signature": "9NW0p6RymixUlZEKptq1OiX/XS0qNcaNNUUdDfD3APJ6t96WoVtI+cV/xN5kW6DOkSEIInP1MR+/RVYG9ZEsBA==",
       "old_base_verdict": "PASS",
       "corrected_base_verdict": null,
-      "corrected_base_note": "PENDING U4: not judged in batch W2b. The verdict (old signature must fail on the corrected base) is rendered only after the BASE-stage reconstruction chain is settled (open item U4, RFC 9421 section 2.5 @signature-params normalisation)."
+      "corrected_base_note": "Not judged in batch W2b. Bounty not open: gate-1 residuals pending (co-review signature B; attachment-leg residual)."
     },
     {
       "vector": "P-02",
@@ -27,7 +27,7 @@
       "old_signature": "OjMFe4m65+aMby0HKr9d3oYPRKKqHMV8rS7bnfy609XAUJhGIUlyUl1eNRvkIFNHaakxPlSnf1oj2u8NISA6BQ==",
       "old_base_verdict": "PASS",
       "corrected_base_verdict": null,
-      "corrected_base_note": "PENDING U4: not judged in batch W2b. The verdict (old signature must fail on the corrected base) is rendered only after the BASE-stage reconstruction chain is settled (open item U4, RFC 9421 section 2.5 @signature-params normalisation)."
+      "corrected_base_note": "Not judged in batch W2b. Bounty not open: gate-1 residuals pending (co-review signature B; attachment-leg residual)."
     },
     {
       "vector": "P-06",
@@ -40,7 +40,7 @@
       "old_signature": "WMzq6kTy1tgM9BlBBpIKXT5B3cVYWJbl2QK+27KfcBAqkN/5GuHIMt/NzjqOTnN8MVrrS/2SmirYhWdJmhP/Cg==",
       "old_base_verdict": "PASS",
       "corrected_base_verdict": null,
-      "corrected_base_note": "PENDING U4: not judged in batch W2b. The verdict (old signature must fail on the corrected base) is rendered only after the BASE-stage reconstruction chain is settled (open item U4, RFC 9421 section 2.5 @signature-params normalisation)."
+      "corrected_base_note": "Not judged in batch W2b. Bounty not open: gate-1 residuals pending (co-review signature B; attachment-leg residual)."
     },
     {
       "vector": "N-15",
@@ -53,7 +53,7 @@
       "old_signature": "6M4HL8Uqn5vOPzPw0F/6lgMdqQXY/qk/HxbJLYxDK3ykuZboIL/OeDbMZ81Pvc8k/O0iuhNAaoF8UWK+SDmySQ==",
       "old_base_verdict": "PASS",
       "corrected_base_verdict": null,
-      "corrected_base_note": "PENDING U4: not judged in batch W2b. The verdict (old signature must fail on the corrected base) is rendered only after the BASE-stage reconstruction chain is settled (open item U4, RFC 9421 section 2.5 @signature-params normalisation)."
+      "corrected_base_note": "Not judged in batch W2b. Bounty not open: gate-1 residuals pending (co-review signature B; attachment-leg residual)."
     }
   ]
 }

@@ -27,7 +27,7 @@ import re
 import sys
 from pathlib import Path
 
-EXPECTED_SOURCE_MD5 = "5df4f19a8a4a7f0ddd0ff792d0f09bc4"
+EXPECTED_SOURCE_MD5 = "168f737c09998316feb14e53fbbd86e0"
 DRAFT = "draft-ietf-wimse-http-signature-08"
 T0 = 1795000000
 P256_N = 0xFFFFFFFF00000000FFFFFFFFFFFFFFFFBCE6FAADA7179E84F3B9CAC2FC632551
@@ -107,7 +107,7 @@ MANIFEST = [
     dict(id="N-01", kind="negative-message", mode="oracle", base="P-01",
          mutation={"op": "remove-component", "component": "@query"},
          expect=REJECT400, stage="COVERAGE", code="E_COVERAGE_MISSING", sig="literal",
-         clauses=[q("3", "The following derived components", "@method, @path, @query")]),
+         clauses=[q("3", "The following derived components", "* @query")]),
     dict(id="N-02", kind="negative-message", mode="oracle", base="P-04",
          mutation={"op": "add-component", "component": "@path"},
          expect=REJECT400, stage="COVERAGE", code="E_COVERAGE_FORBIDDEN", sig="regen",
@@ -125,12 +125,12 @@ MANIFEST = [
     dict(id="N-05", kind="negative-message", mode="oracle", base="P-01",
          mutation={"op": "remove-param", "param": "expires"},
          expect=REJECT400, stage="PARAMS", code="E_PARAM_MISSING", sig="literal",
-         clauses=[q("3", "the following signature parameters", "created, expires, nonce, tag")]),
+         clauses=[q("3", "For both requests and responses, the following signature parameters", "tag - the value for implementations")]),
     dict(id="N-06", kind="negative-message", mode="oracle", base="P-01",
          mutation={"op": "add-param", "param": "keyid=\"vec-a-key\""},
          expect=REJECT400, stage="PARAMS", code="E_PARAM_FORBIDDEN", sig="regen",
          notes="Author confirmation (S4): reject reading confirmed by draft co-author on the WIMSE list, 2026-11-07.",
-         clauses=[q("3", "The following signature parameters", "NOT be used: keyid")]),
+         clauses=[q("3", "The following signature parameters", "keyid - The signing key is sent")]),
     dict(id="N-07", kind="negative-message", mode="oracle", base="P-01",
          mutation={"op": "add-param", "param": "alg=\"ed25519\""},
          expect=REJECT400, stage="PARAMS", code="E_PARAM_FORBIDDEN", sig="regen",
@@ -158,11 +158,11 @@ MANIFEST = [
     dict(id="N-10", kind="negative-message", mode="oracle", base="P-01",
          mutation={"op": "set-param", "param": "wimse-aud=\"https://svcb.example.com/gimme-ice-cream/\""},
          expect=REJECT400, stage="AUD", code="E_AUD_MISMATCH", sig="regen",
-         clauses=[q("3.2", "The recipient MUST verify", "of RFC 3986 §6.2.1")]),
+         clauses=[q("3.2", "The recipient MUST verify", "Section 6.2.1 of [RFC3986]")]),
     dict(id="N-11", kind="negative-message", mode="oracle", base="P-01",
          mutation={"op": "remove-param", "param": "wimse-aud"},
          expect=REJECT400, stage="PARAMS", code="E_PARAM_MISSING", sig="regen",
-         clauses=[q("3", "For requests only, the", "be included: wimse-aud")]),
+         clauses=[q("3", "For requests only, the", "wimse-aud (Section 3.2)")]),
     dict(id="N-12", kind="negative-message", mode="oracle", base="P-02", paired_request_ref="P-01",
          mutation={"op": "remove-param", "param": "wimse-req-nonce"},
          expect=CLIENT, stage="PARAMS", code="E_REQNONCE_MISSING", sig="regen",
@@ -404,6 +404,16 @@ def main():
     ap.add_argument("--supplement")
     ap.add_argument("--draft")
     args = ap.parse_args()
+
+    out = Path(args.out)
+    if out.exists() and not out.is_dir():
+        print(f"error: --out {out} exists and is not a directory", file=sys.stderr)
+        sys.exit(2)
+    try:
+        out.mkdir(parents=True, exist_ok=True)
+    except OSError as e:
+        print(f"error: cannot create --out directory {out}: {e.strerror or e}", file=sys.stderr)
+        sys.exit(2)
 
     src = Source(args.source)
     if src.md5 != EXPECTED_SOURCE_MD5:
@@ -726,8 +736,12 @@ def main():
         "vectors": vectors,
         "observations": observations,
     }
-    (out / "vectors.json").write_text(json.dumps(doc, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    write_log(out / "extraction-log.md", src, log, observations, checks, extra, prose_line, a07_line)
+    try:
+        (out / "vectors.json").write_text(json.dumps(doc, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        write_log(out / "extraction-log.md", src, log, observations, checks, extra, prose_line, a07_line)
+    except OSError as e:
+        print(f"error: cannot write to --out directory {out}: {e.strerror or e}", file=sys.stderr)
+        sys.exit(2)
     print(f"wrote {out / 'vectors.json'}: {len(vectors)} vectors ({n_pos} positive / {n_neg} negative), "
           f"{len(observations)} observations")
 

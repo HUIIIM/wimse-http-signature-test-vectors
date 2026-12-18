@@ -7,7 +7,7 @@ This package turns the published WIMSE HTTP Signature vector set into a scored p
 ## Contents
 
 - `benchmark.json` — 29 decision vectors (6 positive controls, 23 negative or behavior cases), 4 unscored observations, expected outcomes, failure surfaces, taxonomy relations, and the scoring ruling.
-- `run-report.schema.json` — the report an independent implementer returns. It belongs to this benchmark package and is not claimed to be included in the Zenodo v6 deposit.
+- `run-report.schema.json` — the report an independent implementer returns. It belongs to this benchmark package and is not claimed to be included in the Zenodo v6 deposit. A fillable run-report template is archived separately at DOI 10.5281/zenodo.25251732.
 - `validate_benchmark.py` — mechanical validation against the posted -02 text (pass the draft text path as the first argument).
 - `score_run.py` — scores a run report against `benchmark.json`. Omitted, duplicated, or extra vectors make the run invalid; there is no partial credit for a partial report.
 
