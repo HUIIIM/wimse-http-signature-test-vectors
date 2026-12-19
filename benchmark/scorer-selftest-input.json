@@ -6,6 +6,11 @@
   },
   "benchmark_version": "1.1",
   "vector_source": "v6 DOI 10.5281/zenodo.25077701 / draft-miao-wimse-http-signature-test-vectors-02",
+  "vector_source_md5": "168f737c09998316feb14e53fbbd86e0",
+  "runner": {
+    "name": "score_run.py",
+    "version": "1.1"
+  },
   "environment": "local",
   "date": "2026-12-11",
   "results": [

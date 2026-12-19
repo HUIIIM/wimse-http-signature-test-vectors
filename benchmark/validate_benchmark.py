@@ -76,6 +76,23 @@ def main():
         errors.append("v6 DOI")
     if schema["properties"]["results"]["minItems"] != 29:
         errors.append("run report minItems")
+    # Mandatory three provenance fields (SOTA steal-list item 3, 2026-12-19):
+    # implementation identity, version fingerprint, runtime environment.
+    for field in ("implementation", "vector_source_md5", "runner", "environment"):
+        if field not in schema["required"]:
+            errors.append(f"run report mandatory field missing: {field}")
+    if schema["properties"]["runner"]["required"] != ["name", "version"]:
+        errors.append("runner name/version not both required")
+    # Version registry (SOTA steal-list item 6, 2026-12-19): present, and
+    # exactly one current entry per surface.
+    registry = benchmark.get("registry")
+    if not registry or not registry.get("surfaces"):
+        errors.append("registry section missing")
+    else:
+        for surface in registry["surfaces"]:
+            currents = [e for e in surface["entries"] if e["status"] == "current"]
+            if len(currents) != 1:
+                errors.append(f"registry surface {surface['surface']}: {len(currents)} current")
 
     print(
         json.dumps(
