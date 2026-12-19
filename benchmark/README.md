@@ -47,6 +47,12 @@ Version registry (added 2026-12-19, after the NIST ACVP practice of registering 
 | Run report template | 1.0 (2026-12-15) | **current** | DOI 10.5281/zenodo.25251732 |
 | Taxonomy | *Authorization Failure Modes*, First Edition | **current** | DOI 10.5281/zenodo.24706260 |
 
+## Known runs
+
+| Run | Implementation | Commit | Score | Submitted |
+|-----|-----|-----|-----|-----|
+| — | No independent run of benchmark 1.1 is registered yet. | | | |
+
 ## Citation
 
 Miao, J. (2026). *WIMSE HTTP Signature Authorization Verification Benchmark*, version 1.1. Vector set v6, DOI 10.5281/zenodo.25077701; `draft-miao-wimse-http-signature-test-vectors-02`.
