@@ -7,6 +7,8 @@
     "implementation",
     "benchmark_version",
     "vector_source",
+    "vector_source_md5",
+    "runner",
     "environment",
     "date",
     "results"
@@ -27,6 +29,27 @@
     },
     "vector_source": {
       "type": "string"
+    },
+    "vector_source_md5": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{32}$",
+      "description": "Mandatory provenance field (SOTA steal-list item 3, 2026-12-19): MD5 of the archived vector-set file actually run, as a standalone field so it can be checked mechanically. Current v6 value: c2c2db1b526adeb8fd8f861f24488bcb."
+    },
+    "runner": {
+      "type": "object",
+      "description": "Mandatory provenance field (SOTA steal-list item 3, 2026-12-19): the test harness / runner tool that produced the report.",
+      "required": [
+        "name",
+        "version"
+      ],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        }
+      }
     },
     "environment": {
       "type": "string"

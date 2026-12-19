@@ -435,5 +435,98 @@
       "note": "draft-ietf-wimse-http-signature-09 requires recipients to reject signatures outside their validity time window, but does not explicitly state whether the expires instant itself is inside that window. N-09b retains this set's reading, the closed interval [created, expires]: ACCEPT at T0+300, where verification time equals expires, and REJECT at T0+301. That expectation has not been changed silently. A contrary implementation reading exists (cred-ninja/sdk pull request #136 rejects when now == expires; its reported 28 cases are the earlier issue #419 set and do not include N-09b). Until the working group states whether expires is inclusive or exclusive, implementations should report which reading they use rather than treating either boundary result as unambiguously settled by -09. Benchmark consequence: N-09b is still scored against the closed-interval expectation stated here, and a run using the exclusive reading must say so in its report notes instead of silently redefining the vector."
     }
   ],
+  "registry": {
+    "note": "Version registry (SOTA steal-list item 6, after NIST ACVP practice; added 2026-12-19). Every surface this package depends on is registered with a status. Superseded entries are kept on the record, never deleted; exactly one entry per surface is current.",
+    "surfaces": [
+      {
+        "surface": "benchmark_package",
+        "entries": [
+          {
+            "version": "1.0-first-cut",
+            "date": "2026-12-10",
+            "status": "superseded",
+            "pointer": "First public cut; cascade pinned outcome-scored."
+          },
+          {
+            "version": "1.1",
+            "date": "2026-12-11",
+            "status": "current",
+            "pointer": "Normative source -02; O-4 unscored (Class 3 adjacent); N-09b scored on the closed-interval reading."
+          }
+        ]
+      },
+      {
+        "surface": "vector_set",
+        "entries": [
+          {
+            "version": "v4",
+            "status": "superseded",
+            "doi": "10.5281/zenodo.24203971"
+          },
+          {
+            "version": "v5",
+            "status": "superseded",
+            "doi": "10.5281/zenodo.25073165"
+          },
+          {
+            "version": "v6",
+            "status": "current",
+            "doi": "10.5281/zenodo.25077701",
+            "file_md5": "c2c2db1b526adeb8fd8f861f24488bcb"
+          }
+        ]
+      },
+      {
+        "surface": "normative_draft",
+        "entries": [
+          {
+            "version": "draft-miao-wimse-http-signature-test-vectors-01",
+            "status": "superseded",
+            "submission_id": "173943"
+          },
+          {
+            "version": "draft-miao-wimse-http-signature-test-vectors-02",
+            "status": "current",
+            "submission_id": "174012"
+          }
+        ]
+      },
+      {
+        "surface": "base_specification",
+        "entries": [
+          {
+            "version": "draft-ietf-wimse-http-signature-08",
+            "status": "superseded"
+          },
+          {
+            "version": "draft-ietf-wimse-http-signature-09",
+            "status": "current"
+          }
+        ]
+      },
+      {
+        "surface": "run_report_template",
+        "entries": [
+          {
+            "version": "1.0",
+            "date": "2026-12-15",
+            "status": "current",
+            "doi": "10.5281/zenodo.25251732",
+            "note": "Deposited standalone copy. A local 1.1 supplement (2026-12-19) adds the mandatory-three-fields section; the deposit is not silently edited and a versioned redeposit is a separate step."
+          }
+        ]
+      },
+      {
+        "surface": "taxonomy",
+        "entries": [
+          {
+            "version": "Authorization Failure Modes, First Edition",
+            "status": "current",
+            "doi": "10.5281/zenodo.24706260"
+          }
+        ]
+      }
+    ]
+  },
   "citation": "Miao, J. (2026). WIMSE HTTP Signature Authorization Verification Benchmark, version 1.1. Vector set v6, DOI 10.5281/zenodo.25077701; draft-miao-wimse-http-signature-test-vectors-02."
 }
